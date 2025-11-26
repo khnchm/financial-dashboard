@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>재무제표 시각화 - Open DART</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 재무제표 시각화</h1>
+            <p>Open DART API를 활용한 기업 재무 분석</p>
+        </header>
+
+        <!-- 회사 검색 섹션 -->
+        <section class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="회사명, 종목코드로 검색 (예: 삼성전자, 005930)"
+                    autocomplete="off"
+                >
+                <button id="searchBtn">🔍 검색</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </section>
+
+        <!-- 선택된 회사 정보 -->
+        <section id="companyInfo" class="company-info hidden">
+            <h2 id="companyName">-</h2>
+            <div class="company-details">
+                <span id="stockCode">-</span>
+                <span id="corpCode">-</span>
+            </div>
+        </section>
+
+        <!-- 조회 조건 선택 -->
+        <section id="filterSection" class="filter-section hidden">
+            <div class="filter-group">
+                <label for="yearSelect">사업연도:</label>
+                <select id="yearSelect"></select>
+            </div>
+            <div class="filter-group">
+                <label for="reportSelect">보고서:</label>
+                <select id="reportSelect">
+                    <option value="11011">사업보고서</option>
+                    <option value="11012">반기보고서</option>
+                    <option value="11013">1분기보고서</option>
+                    <option value="11014">3분기보고서</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="fsTypeSelect">재무제표:</label>
+                <select id="fsTypeSelect">
+                    <option value="consolidated">연결재무제표</option>
+                    <option value="separate">재무제표</option>
+                </select>
+            </div>
+            <button id="loadDataBtn" class="load-btn">📈 재무제표 불러오기</button>
+        </section>
+
+        <!-- 로딩 -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>데이터를 불러오는 중...</p>
+        </div>
+
+        <!-- 재무제표 데이터 -->
+        <section id="financialData" class="financial-data hidden">
+            <!-- AI 분석 버튼 -->
+            <div class="ai-section">
+                <button id="aiAnalyzeBtn" class="ai-btn">🤖 AI 재무 분석</button>
+                <span class="ai-hint">GPT가 재무제표를 쉽게 설명해드려요</span>
+            </div>
+
+            <!-- AI 분석 결과 -->
+            <div id="aiResult" class="ai-result hidden">
+                <div class="ai-header">
+                    <span>🤖 AI 재무 분석 결과</span>
+                    <button id="closeAiResult" class="close-btn">✕</button>
+                </div>
+                <div id="aiContent" class="ai-content"></div>
+            </div>
+
+            <!-- 탭 메뉴 -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="balance">재무상태표</button>
+                <button class="tab-btn" data-tab="income">손익계산서</button>
+                <button class="tab-btn" data-tab="charts">차트 분석</button>
+            </div>
+
+            <!-- 재무상태표 탭 -->
+            <div id="balanceTab" class="tab-content active">
+                <h3>📊 재무상태표 (Balance Sheet)</h3>
+                <div id="balanceSheet" class="table-container"></div>
+            </div>
+
+            <!-- 손익계산서 탭 -->
+            <div id="incomeTab" class="tab-content">
+                <h3>💰 손익계산서 (Income Statement)</h3>
+                <div id="incomeStatement" class="table-container"></div>
+            </div>
+
+            <!-- 차트 분석 탭 -->
+            <div id="chartsTab" class="tab-content">
+                <h3>📈 재무 분석 차트</h3>
+                
+                <div class="chart-grid">
+                    <div class="chart-container">
+                        <h4>자산 구성</h4>
+                        <canvas id="assetChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h4>부채 및 자본</h4>
+                        <canvas id="liabilityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-grid">
+                    <div class="chart-container">
+                        <h4>연도별 매출액 및 영업이익</h4>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h4>당기순이익 추이</h4>
+                        <canvas id="profitChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>데이터 출처: 금융감독원 전자공시시스템 (DART)</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

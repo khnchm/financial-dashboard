@@ -1,0 +1,24 @@
+{
+  "name": "fs-project",
+  "version": "1.0.0",
+  "description": "Open DART API를 사용한 금융감독원 전자공시 데이터 수집",
+  "main": "scripts/download_corp_code.js",
+  "scripts": {
+    "download": "node scripts/download_corp_code.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "opendart",
+    "dart",
+    "finance",
+    "korea"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "unzipper": "^0.11.6",
+    "xml2js": "^0.6.2"
+  }
+}
+
